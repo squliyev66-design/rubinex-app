@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5b1224" />
+  <title>Rubinex — Qeydiyyat</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #1b050b;
+      --card: #2c0913;
+      --accent: #8f1d38;
+      --accent-2: #b8294b;
+      --text: #fff5f7;
+      --muted: #d6a8b3;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #5b1224 0%, var(--bg) 65%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: 0.4px; }
+    p { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    label { display: block; font-size: 13px; margin: 12px 0 6px; color: var(--text); }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--text);
+      font-size: 15px;
+    }
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 16px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .check input { width: auto; margin-top: 3px; }
+    button {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #ffd6df;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <span class="badge">Addım 1 / 5 • Demo rejim</span>
+    <h1>Rubinex</h1>
+    <p>Başlamaq üçün adını yaz, ölkə və şəhərini seç, qaydaları təsdiqlə.</p>
+
+    <form id="regForm">
+      <label for="name">Ad və ya ləqəb</label>
+      <input id="name" type="text" placeholder="Məsələn: Samid" required />
+
+      <label for="country">Ölkə</label>
+      <select id="country" required>
+        <option value="AZ" selected>Azərbaycan</option>
+        <option value="TR">Türkiyə</option>
+        <option value="DE">Almaniya</option>
+        <option value="GB">Böyük Britaniya</option>
+      </select>
+
+      <label for="city">Şəhər</label>
+      <select id="city" required></select>
+
+      <label class="check">
+        <input id="rules" type="checkbox" required />
+        <span>İstifadə qaydaları və məxfilik siyasəti ilə razıyam.</span>
+      </label>
+
+      <button type="submit">Davam et</button>
+      <div class="status" id="status"></div>
+    </form>
+  </main>
+
+  <script>
+    const citiesByCountry = {
+      AZ: ["Şirvan", "Bakı", "Gəncə", "Sumqayıt", "Lənkəran"],
+      TR: ["İstanbul", "Ankara", "İzmir", "Antalya"],
+      DE: ["Berlin", "Münhen", "Hamburq"],
+      GB: ["London", "Mançester", "Birminhem"]
+    };
+
+    const countryEl = document.getElementById("country");
+    const cityEl = document.getElementById("city");
+    const statusEl = document.getElementById("status");
+
+    function fillCities() {
+      const list = citiesByCountry[countryEl.value] || [];
+      cityEl.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join("");
+    }
+
+    countryEl.addEventListener("change", fillCities);
+    fillCities();
+
+    document.getElementById("regForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const profile = {
+        name: document.getElementById("name").value.trim(),
+        country: countryEl.value,
+        city: cityEl.value,
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem("rubinex_onboarding", JSON.stringify(profile));
+      statusEl.textContent = `Saxlandı: ${profile.name} (${profile.city}, ${profile.country}). İndi 2-ci səhifəyə keçə bilərik.`;
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
