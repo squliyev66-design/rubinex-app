@@ -1,157 +1,225 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#5b1224" />
-  <title>Rubinex — Qeydiyyat</title>
-  <link rel="manifest" href="./manifest.json" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b40f30">
+  <title>Rubinex</title>
+  <link rel="manifest" href="./manifest.json">
   <style>
     :root {
-      --bg: #1b050b;
-      --card: #2c0913;
-      --accent: #8f1d38;
-      --accent-2: #b8294b;
-      --text: #fff5f7;
-      --muted: #d6a8b3;
-      --border: rgba(255, 255, 255, 0.14);
+      --bg: #faf7f8;
+      --card: #ffffff;
+      --accent: #b40f30;
+      --accent-dark: #5b1224;
+      --text: #1c1115;
+      --muted: #6c5a60;
+      --border: #eadce1;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #5b1224 0%, var(--bg) 65%);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .box {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: 0.4px; }
-    p { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.45; }
-    label { display: block; font-size: 13px; margin: 12px 0 6px; color: var(--text); }
-    input, select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.25);
-      color: var(--text);
-      font-size: 15px;
-    }
-    .check {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin: 16px 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .check input { width: auto; margin-top: 3px; }
-    button {
-      width: 100%;
-      padding: 13px;
-      border: 0;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      color: #fff;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .status {
-      margin-top: 14px;
-      font-size: 13px;
-      color: #ffd6df;
-      min-height: 20px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100dvh; padding-bottom: 76px; }
+    .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--border); }
+    .brand { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .pill { background: var(--accent); color: #fff; border: none; border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .screen { display: none; padding: 16px; max-width: 640px; margin: 0 auto; }
+    .screen.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .title { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--accent-dark); }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 12px; font-size: 15px; background: #fff; color: var(--text); }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: #f3e8ec; color: var(--accent-dark); }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin: 10px 0; }
+    .check input { width: auto; margin-top: 2px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .profile-card { border-radius: 18px; padding: 16px; color: #fff; background: linear-gradient(145deg, var(--accent), var(--accent-dark)); min-height: 185px; display: flex; flex-direction: column; justify-content: space-between; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; }
+    .stat b { display: block; font-size: 17px; color: var(--accent-dark); }
+    .menu-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .menu-btn { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-weight: 700; color: var(--accent-dark); cursor: pointer; }
+    .chat-box { display: flex; flex-direction: column; gap: 10px; min-height: 260px; }
+    .bubble { max-width: 80%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.4; }
+    .bubble.in { background: #f1e6ea; color: var(--text); align-self: flex-start; }
+    .bubble.out { background: var(--accent); color: #fff; align-self: flex-end; }
+    .chat-actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+    .chat-actions button { padding: 8px 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); font-size: 12px; font-weight: 600; color: var(--accent-dark); cursor: pointer; }
+    .composer { display: flex; gap: 8px; margin-top: 10px; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--card); border-top: 1px solid var(--border); padding: 6px 4px; }
+    .nav-btn { background: none; border: none; padding: 6px 2px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; border-radius: 10px; }
+    .nav-btn.active { background: var(--accent); color: #fff; }
   </style>
 </head>
 <body>
-  <main class="box">
-    <span class="badge">Addım 1 / 5 • Demo rejim</span>
-    <h1>Rubinex</h1>
-    <p>Başlamaq üçün adını yaz, ölkə və şəhərini seç, qaydaları təsdiqlə.</p>
+  <header class="topbar">
+    <div class="brand">Rubinex</div>
+    <button class="pill" id="tokenBtn">Jeton al · 50</button>
+  </header>
 
-    <form id="regForm">
-      <label for="name">Ad və ya ləqəb</label>
-      <input id="name" type="text" placeholder="Məsələn: Samid" required />
-
+  <section class="screen active" id="step1">
+    <div class="card">
+      <div class="title">Qeydiyyat</div>
       <label for="country">Ölkə</label>
-      <select id="country" required>
-        <option value="AZ" selected>Azərbaycan</option>
-        <option value="TR">Türkiyə</option>
-        <option value="DE">Almaniya</option>
-        <option value="GB">Böyük Britaniya</option>
+      <select id="country">
+        <option value="Azərbaycan" selected>Azərbaycan</option>
+        <option value="Türkiyə">Türkiyə</option>
       </select>
-
       <label for="city">Şəhər</label>
-      <select id="city" required></select>
+      <select id="city">
+        <option value="Şirvan" selected>Şirvan</option>
+        <option value="Bakı">Bakı</option>
+        <option value="Sumqayıt">Sumqayıt</option>
+      </select>
+      <button class="btn btn-primary" id="googleLoginBtn">Google hesabı ilə giriş</button>
+    </div>
+  </section>
 
-      <label class="check">
-        <input id="rules" type="checkbox" required />
-        <span>İstifadə qaydaları və məxfilik siyasəti ilə razıyam.</span>
-      </label>
+  <section class="screen" id="step2">
+    <div class="card">
+      <div class="title">18+ Təsdiq və Qaydalar</div>
+      <label class="check"><input type="checkbox" id="ageCheck"> 18 yaşım tamam olub.</label>
+      <label class="check"><input type="checkbox" id="rulesCheck"> Məxfilik siyasəti və icma qaydaları ilə razıyam.</label>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px;">Jeton alışı könüllüdür və balansınız profil bölməsində görünür.</p>
+      <button class="btn btn-primary" id="enterAppBtn">Davam et</button>
+      <button class="btn btn-secondary" id="backStep1Btn">Geri</button>
+    </div>
+  </section>
 
-      <button type="submit">Davam et</button>
-      <div class="status" id="status"></div>
-    </form>
-  </main>
+  <section class="screen" id="tab-kesfet">
+    <div class="grid-2">
+      <div class="profile-card"><div><b>Nigar, 26</b><br><small>Şirvan · Onlayn</small></div><button class="pill" data-open-chat="Nigar">Mesaj yaz</button></div>
+      <div class="profile-card"><div><b>Leyla, 34</b><br><small>Bakı · 25 dəq əvvəl</small></div><button class="pill" data-open-chat="Leyla">Mesaj yaz</button></div>
+      <div class="profile-card"><div><b>Sevda, 44</b><br><small>Şirvan · Bu gün</small></div><button class="pill" data-open-chat="Sevda">Mesaj yaz</button></div>
+      <div class="profile-card"><div><b>Aysu, 23</b><br><small>Sumqayıt · Onlayn</small></div><button class="pill" data-open-chat="Aysu">Mesaj yaz</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="tab-oyunlar">
+    <div class="card">
+      <div class="title">Oyunlar</div>
+      <p style="color:var(--muted);font-size:14px;">Tezliklə mini oyunlar və jeton yarışları burada açılacaq.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="tab-mesajlasma">
+    <div class="card">
+      <div class="title" id="chatTitle">Söhbət</div>
+      <div class="chat-box" id="chatBox">
+        <div class="bubble in">Salam! Necəsən?</div>
+        <div class="bubble out">Sağ ol, yaxşıyam. Sən necəsən?</div>
+      </div>
+      <div class="chat-actions">
+        <button type="button">Səs</button>
+        <button type="button">Şəkil</button>
+        <button type="button">Zəng</button>
+        <button type="button">Hədiyyə</button>
+        <button type="button">Video</button>
+      </div>
+      <div class="composer">
+        <input id="chatInput" placeholder="Bir şey yaz...">
+        <button class="pill" id="sendMsgBtn">Göndər</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="tab-lent">
+    <div class="card">
+      <div class="title">Lent</div>
+      <p style="color:var(--muted);font-size:14px;">İzlədiyin profillərin paylaşımları burada görünəcək.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="tab-profil">
+    <div class="card">
+      <div class="title">Mənim Profilim</div>
+      <p style="font-size:13px;color:var(--muted);">ID: 39340229 · <span id="profileCity">Şirvan</span></p>
+    </div>
+    <div class="stats" style="margin-bottom:12px;">
+      <div class="stat"><b>1</b><small>İzlədiklərim</small></div>
+      <div class="stat"><b>2</b><small>İzləyənlər</small></div>
+      <div class="stat"><b>2</b><small>Ziyarətçilər</small></div>
+    </div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+      <div><b>Jeton al · Mağaza</b><br><small style="color:var(--muted);">Balans: <span id="tokenCount">50</span></small></div>
+      <button class="pill" id="buyTokenBtn">+10 Jeton</button>
+    </div>
+    <div class="menu-4">
+      <button class="menu-btn" data-nav="tab-lent">Lentim</button>
+      <button class="menu-btn" data-nav="tab-lent">Paylaş</button>
+      <button class="menu-btn" data-nav="tab-kesfet">Sevimlilər</button>
+      <button class="menu-btn" data-nav="tab-oyunlar">Oyunlar</button>
+    </div>
+  </section>
+
+  <nav class="bottom-nav" id="bottomNav" style="display:none;">
+    <button class="nav-btn active" data-nav="tab-kesfet">Kəşf et</button>
+    <button class="nav-btn" data-nav="tab-oyunlar">Oyunlar</button>
+    <button class="nav-btn" data-nav="tab-mesajlasma">Mesajlaşma</button>
+    <button class="nav-btn" data-nav="tab-lent">Lent</button>
+    <button class="nav-btn" data-nav="tab-profil">Profil</button>
+  </nav>
 
   <script>
-    const citiesByCountry = {
-      AZ: ["Şirvan", "Bakı", "Gəncə", "Sumqayıt", "Lənkəran"],
-      TR: ["İstanbul", "Ankara", "İzmir", "Antalya"],
-      DE: ["Berlin", "Münhen", "Hamburq"],
-      GB: ["London", "Mançester", "Birminhem"]
-    };
+    let tokens = 50;
+    const screens = document.querySelectorAll('.screen');
+    const nav = document.getElementById('bottomNav');
 
-    const countryEl = document.getElementById("country");
-    const cityEl = document.getElementById("city");
-    const statusEl = document.getElementById("status");
-
-    function fillCities() {
-      const list = citiesByCountry[countryEl.value] || [];
-      cityEl.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join("");
+    function showScreen(id) {
+      screens.forEach(s => s.classList.toggle('active', s.id === id));
+      const inApp = id.startsWith('tab-');
+      nav.style.display = inApp ? 'grid' : 'none';
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === id));
     }
 
-    countryEl.addEventListener("change", fillCities);
-    fillCities();
+    function updateTokens(delta = 0) {
+      tokens += delta;
+      document.getElementById('tokenBtn').textContent = `Jeton al · ${tokens}`;
+      document.getElementById('tokenCount').textContent = tokens;
+    }
 
-    document.getElementById("regForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const profile = {
-        name: document.getElementById("name").value.trim(),
-        country: countryEl.value,
-        city: cityEl.value,
-        updatedAt: new Date().toISOString()
-      };
-      localStorage.setItem("rubinex_onboarding", JSON.stringify(profile));
-      statusEl.textContent = `Saxlandı: ${profile.name} (${profile.city}, ${profile.country}). İndi 2-ci səhifəyə keçə bilərik.`;
+    document.getElementById('googleLoginBtn').addEventListener('click', () => {
+      document.getElementById('profileCity').textContent = document.getElementById('city').value;
+      showScreen('step2');
     });
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+    document.getElementById('backStep1Btn').addEventListener('click', () => showScreen('step1'));
+
+    document.getElementById('enterAppBtn').addEventListener('click', () => {
+      if (!document.getElementById('ageCheck').checked || !document.getElementById('rulesCheck').checked) {
+        alert('18+ və qaydaları təsdiqləyin.');
+        return;
+      }
+      showScreen('tab-kesfet');
+    });
+
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => showScreen(btn.dataset.nav));
+    });
+
+    document.querySelectorAll('[data-open-chat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('chatTitle').textContent = `Söhbət · ${btn.dataset.openChat}`;
+        showScreen('tab-mesajlasma');
       });
+    });
+
+    document.getElementById('sendMsgBtn').addEventListener('click', () => {
+      const input = document.getElementById('chatInput');
+      const val = input.value.trim();
+      if (!val) return;
+      const el = document.createElement('div');
+      el.className = 'bubble out';
+      el.textContent = val;
+      document.getElementById('chatBox').appendChild(el);
+      input.value = '';
+    });
+
+    document.getElementById('buyTokenBtn').addEventListener('click', () => updateTokens(10));
+    document.getElementById('tokenBtn').addEventListener('click', () => showScreen('tab-profil'));
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
   </script>
 </body>
